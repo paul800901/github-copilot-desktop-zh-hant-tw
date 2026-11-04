@@ -177,6 +177,18 @@ function browserLocalization(dictionary, engineVersion) {
     match = key.match(/^Extra time after a session goes idle, (.+)$/);
     if (match) return `工作階段閒置後的額外喚醒時間：${map.get(normalize(match[1])) || match[1]}`;
 
+    match = key.match(/^Search (\d+) palettes…$/);
+    if (match) return `搜尋 ${match[1]} 種配色…`;
+
+    match = key.match(/^Model provider status checked: (\d+) connected\.$/);
+    if (match) return `已檢查模型供應商狀態：${match[1]} 個已連線。`;
+
+    match = key.match(/^Provided by the GitHub account (.+) on (.+)\.$/);
+    if (match) return `由 ${match[2]} 上的 GitHub 帳號 ${match[1]} 提供。`;
+
+    match = key.match(/^(Connected|Testing connection), (.+)$/);
+    if (match) return `${match[1] === 'Connected' ? '已連線' : '正在測試連線'}：${match[2]}`;
+
     match = key.match(/^Preview: (.+)$/);
     if (match) return `預覽：${match[1]}`;
 
